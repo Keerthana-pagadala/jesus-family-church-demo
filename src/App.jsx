@@ -1,5 +1,4 @@
 
-
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 
@@ -19,15 +18,15 @@ import PrayerRequest from "./pages/PrayerRequest";
 import GetInTouch from "./pages/GetInTouch.jsx";
 
 const seoData = {
- "/": {
-  title: "Jesus Family Church Australia | Indian & Multicultural Church in Melbourne",
-  description:
-    "Welcome to Jesus Family Church Australia, a multicultural Christian church in Thomastown, Melbourne. Join us for Sunday worship, prayer and fellowship in Telugu, Tamil, Malayalam, Hindi, English and Sinhala."
-},
-  "/about": {
-    title: "About Us | Jesus Family Church Australia",
+  "/": {
+    title: "Jesus Family Church Australia | Indian & Multicultural Church in Melbourne",
     description:
-      "Learn about Jesus Family Church Australia, our faith, mission and vision to bring people together through Christ in Melbourne."
+      "Welcome to Jesus Family Church Australia, a multicultural Christian church in Thomastown, Melbourne. Join us for Sunday worship, prayer and fellowship in Telugu, Tamil, Malayalam, Hindi, English and Sinhala."
+  },
+  "/about": {
+    title: "About Us | Jesus Family Church, Thomastown Melbourne",
+    description:
+      "Meet Senior Pastor Edward Wesley and learn the vision and mission of Jesus Family Church, a multicultural Christian church in Thomastown, Melbourne."
   },
   "/christian-beliefs": {
     title: "Our Christian Beliefs | Jesus Family Church Australia",
@@ -75,7 +74,9 @@ function SEOManager() {
   const location = useLocation();
 
   useEffect(() => {
-    const page = seoData[location.pathname] || seoData["/"];
+    const path = location.pathname.replace(/\/+$/, "") || "/";
+    const page = seoData[path] || seoData["/"];
+    const pageUrl = `https://www.jesusfamilychurchaustralia.org${path}`;
 
     document.title = page.title;
 
@@ -102,20 +103,18 @@ function SEOManager() {
     }
 
     ogTitle.setAttribute("content", page.title);
-    // Update canonical URL for each page
-const canonicalUrl = `https://www.jesusfamilychurchaustralia.org${
-  location.pathname === "/" ? "/" : location.pathname
-}`;
 
-let canonical = document.querySelector('link[rel="canonical"]');
+    let canonical = document.querySelector(
+      'link[rel="canonical"]'
+    );
 
-if (!canonical) {
-  canonical = document.createElement("link");
-  canonical.setAttribute("rel", "canonical");
-  document.head.appendChild(canonical);
-}
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
 
-canonical.setAttribute("href", canonicalUrl);
+    canonical.setAttribute("href", pageUrl);
 
     let ogDescription = document.querySelector(
       'meta[property="og:description"]'
@@ -129,20 +128,18 @@ canonical.setAttribute("href", canonicalUrl);
 
     ogDescription.setAttribute("content", page.description);
 
-// Update Open Graph URL for each page
-let ogUrl = document.querySelector('meta[property="og:url"]');
+    let ogUrl = document.querySelector(
+      'meta[property="og:url"]'
+    );
 
-if (!ogUrl) {
-  ogUrl = document.createElement("meta");
-  ogUrl.setAttribute("property", "og:url");
-  document.head.appendChild(ogUrl);
-}
+    if (!ogUrl) {
+      ogUrl = document.createElement("meta");
+      ogUrl.setAttribute("property", "og:url");
+      document.head.appendChild(ogUrl);
+    }
 
-ogUrl.setAttribute(
-  "content",
-  `https://www.jesusfamilychurchaustralia.org${location.pathname === "/" ? "/" : location.pathname}`
-);
-}, [location.pathname]);
+    ogUrl.setAttribute("content", pageUrl);
+  }, [location.pathname]);
 
   return null;
 }
