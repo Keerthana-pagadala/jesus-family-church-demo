@@ -1,5 +1,4 @@
-
 User-agent: *
 Allow: /
 
-Sitemap: https://jesusfamilychurchaustralia.org/sitemap.xml
+Sitemap: https://www.jesusfamilychurchaustralia.org/sitemap.xml
