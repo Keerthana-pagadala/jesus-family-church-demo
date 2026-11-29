@@ -1,18 +1,11 @@
-
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "routes": [
-    {
-      "handle": "filesystem"
-    },
-    {
-      "src": "^/(about|christian-beliefs|ministries|whats-happening|sermons|gallery|give|prayer-request|get-in-touch)/?$",
-      "dest": "/index.html"
-    },
-    {
-      "src": "^/.*$",
-      "status": 404,
-      "dest": "/404.html"
-    }
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/our-belief", "destination": "/christian-beliefs", "permanent": true },
+    { "source": "/gallery/nggallery/:path*", "destination": "/gallery", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/:page(about|christian-beliefs|ministries|whats-happening|sermons|gallery|give|prayer-request|get-in-touch)", "destination": "/index.html" }
   ]
 }
