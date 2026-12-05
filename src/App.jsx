@@ -20,7 +20,7 @@ import ChristianChurchThomastown from "./pages/ChristianChurchThomastown.jsx";
 
 const seoData = {
   "/": {
-    title: "Jesus Family Church Australia | Indian & Multicultural Church in Melbourne",
+    title: "Jesus Family Church Australia | Church in Thomastown, Melbourne",
     description:
       "Welcome to Jesus Family Church Australia, a multicultural Christian church in Thomastown, Melbourne. Join us for Sunday worship, prayer and fellowship in Telugu, Tamil, Malayalam, Hindi, English and Sinhala."
   },
@@ -64,7 +64,7 @@ const seoData = {
     description:
       "Share your prayer request with Jesus Family Church Australia. We would be glad to pray with you."
   },
-    "/get-in-touch": {
+  "/get-in-touch": {
     title: "Contact Us | Jesus Family Church Australia",
     description:
       "Contact Jesus Family Church Australia in Thomastown, Melbourne. Find our location, service information and contact details."
@@ -76,6 +76,24 @@ const seoData = {
   }
 };
 
+function setHead(tag, attrs, value, valueAttr = "content") {
+  const selector =
+    tag +
+    Object.entries(attrs)
+      .map(([k, v]) => `[${k}="${v}"]`)
+      .join("");
+
+  let el = document.head.querySelector(selector);
+
+  if (!el) {
+    el = document.createElement(tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    document.head.appendChild(el);
+  }
+
+  el.setAttribute(valueAttr, value);
+}
+
 function SEOManager() {
   const location = useLocation();
 
@@ -85,66 +103,13 @@ function SEOManager() {
     const pageUrl = `https://www.jesusfamilychurchaustralia.org${path}`;
 
     document.title = page.title;
-
-    let description = document.querySelector(
-      'meta[name="description"]'
-    );
-
-    if (!description) {
-      description = document.createElement("meta");
-      description.setAttribute("name", "description");
-      document.head.appendChild(description);
-    }
-
-    description.setAttribute("content", page.description);
-
-    let ogTitle = document.querySelector(
-      'meta[property="og:title"]'
-    );
-
-    if (!ogTitle) {
-      ogTitle = document.createElement("meta");
-      ogTitle.setAttribute("property", "og:title");
-      document.head.appendChild(ogTitle);
-    }
-
-    ogTitle.setAttribute("content", page.title);
-
-    let canonical = document.querySelector(
-      'link[rel="canonical"]'
-    );
-
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
-    }
-
-    canonical.setAttribute("href", pageUrl);
-
-    let ogDescription = document.querySelector(
-      'meta[property="og:description"]'
-    );
-
-    if (!ogDescription) {
-      ogDescription = document.createElement("meta");
-      ogDescription.setAttribute("property", "og:description");
-      document.head.appendChild(ogDescription);
-    }
-
-    ogDescription.setAttribute("content", page.description);
-
-    let ogUrl = document.querySelector(
-      'meta[property="og:url"]'
-    );
-
-    if (!ogUrl) {
-      ogUrl = document.createElement("meta");
-      ogUrl.setAttribute("property", "og:url");
-      document.head.appendChild(ogUrl);
-    }
-
-    ogUrl.setAttribute("content", pageUrl);
+    setHead("meta", { name: "description" }, page.description);
+    setHead("link", { rel: "canonical" }, pageUrl, "href");
+    setHead("meta", { property: "og:title" }, page.title);
+    setHead("meta", { property: "og:description" }, page.description);
+    setHead("meta", { property: "og:url" }, pageUrl);
+    setHead("meta", { name: "twitter:title" }, page.title);
+    setHead("meta", { name: "twitter:description" }, page.description);
   }, [location.pathname]);
 
   return null;
