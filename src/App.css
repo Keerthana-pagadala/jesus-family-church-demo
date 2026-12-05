@@ -1011,24 +1011,24 @@ button {
   }
 
   /* CLOSED MENU: DOES NOT COVER THE HERO */
-  .site-header .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: auto;
-    width: min(290px, 85vw);
-    max-height: calc(100vh - 76px);
-    overflow-y: auto;
-    box-sizing: border-box;
-    margin: 0;
-    padding: 12px 20px;
-    background: #ffffff;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-  }
+ .site-header .nav-links {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: auto;
+  width: min(340px, 88vw);
+  max-height: calc(100vh - 76px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 22px;
+  background: #ffffff;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
 
   /* OPEN MENU: SLIDES DOWN ON THE RIGHT */
   .site-header .nav-links.open {
@@ -1036,13 +1036,19 @@ button {
   }
 
   .site-header .nav-links a {
-    display: block;
-    padding: 14px 0;
-    color: #c62828;
-    font-size: 15px;
-    text-decoration: none;
-    border-bottom: 1px solid #f1e7e4;
-  }
+  display: block;
+  padding: 12px 0;
+  color: #a92323;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #f1e7e4;
+  transition: color 0.2s ease;
+}
+
+.site-header .nav-links a:hover {
+  color: #741717;
+}
 }
 
 
@@ -4980,7 +4986,7 @@ button {
   margin: 0 auto;
   padding: 75px 7% 55px;
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+  grid-template-columns: 1.4fr 1fr 1.2fr;
   gap: 55px;
 }
 
@@ -8507,4 +8513,318 @@ button {
   height: 100%;
   border: 0;
   display: block;
+}
+/* =========================================================
+   THOMASTOWN LANDING PAGE (scoped to .cct-page only)
+========================================================= */
+
+.cct-page .about-text p {
+  margin: 0 0 18px;
+}
+
+.cct-page .about-text a {
+  color: #c62828;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.cct-page .section-heading h2 {
+  margin-bottom: 20px;
+}
+
+.cct-page .mission-intro {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.cct-page .mission-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 22px;
+  border-radius: 50%;
+  background: #fce3d5;
+  color: #c62828;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cct-page .mission-card-content h3 {
+  margin: 0 0 10px;
+  color: #302b35;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.cct-page .mission-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 45px;
+}
+
+.cct-page .mission-bottom .beliefs-link {
+  margin: 0;
+  background: transparent;
+  color: #c62828;
+  border: 1px solid #c62828;
+}
+
+.cct-page .mission-bottom .beliefs-link:hover {
+  background: #c62828;
+  color: #ffffff;
+}
+
+/* Homepage "Visit Our Christian Church in Thomastown" link */
+.service-location .learn-more-link {
+  color: #c62828;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.service-location .learn-more-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   THOMASTOWN PAGE - DESIGN IMPROVEMENTS
+   All styles are scoped to .cct-page
+========================================================= */
+
+.cct-page {
+  background: #fffdf9;
+  color: #3d3532;
+}
+
+/* HERO */
+.cct-page .about-hero {
+  min-height: 540px;
+  padding: 130px 7%;
+  background-position: center 45%;
+}
+
+.cct-page .about-hero::before {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 18, 17, 0.72),
+    rgba(20, 18, 17, 0.35)
+  );
+}
+
+.cct-page .about-hero .about-container {
+  max-width: 950px;
+}
+
+.cct-page .about-hero h1 {
+  max-width: 850px;
+  font-size: clamp(42px, 5.5vw, 68px);
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+
+.cct-page .about-hero .about-label {
+  color: #f4d9a6;
+  letter-spacing: 2.5px;
+}
+
+.cct-page .about-hero .about-intro {
+  max-width: 720px;
+  margin: 24px 0 0;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* CONTENT SECTIONS */
+.cct-page .about-section {
+  padding: 85px 7%;
+}
+
+.cct-page .about-section:nth-of-type(2) {
+  background: #fffaf5;
+}
+
+.cct-page .about-section:nth-of-type(3) {
+  background: #ffffff;
+}
+
+.cct-page .about-section:nth-of-type(4) {
+  background: #f8f3eb;
+}
+
+.cct-page .about-section .about-container {
+  max-width: 900px;
+}
+
+.cct-page .about-section .section-label {
+  margin-bottom: 15px;
+  color: #b71c1c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.cct-page .about-section h2 {
+  margin-bottom: 25px;
+  color: #302b35;
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.2;
+}
+
+.cct-page .about-section p:not(.section-label) {
+  margin: 0 0 18px;
+  color: #625a56;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.cct-page .about-section strong {
+  color: #302b35;
+  font-weight: 700;
+}
+
+/* SERVICE DETAILS */
+.cct-page .cct-service-details {
+  margin: 25px 0;
+  padding: 25px 28px;
+  background: #ffffff;
+  border-left: 4px solid #c62828;
+  box-shadow: 0 8px 28px rgba(60, 40, 30, 0.06);
+}
+
+.cct-page .cct-service-details p {
+  margin-bottom: 12px !important;
+}
+
+.cct-page .cct-service-details p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.cct-page .cct-email-link {
+  color: #b71c1c;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.cct-page .cct-email-link:hover {
+  text-decoration: underline;
+}
+
+/* INTERNAL LINKS */
+.cct-page .about-section a:not(.cct-email-link) {
+  color: #b71c1c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cct-page .about-section a:not(.cct-email-link):hover {
+  text-decoration: underline;
+}
+
+/* CLOSING SECTION */
+.cct-page .about-closing {
+  padding: 90px 7%;
+  background: linear-gradient(135deg, #f7ead0, #fff4e5);
+}
+
+.cct-page .about-closing h2 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+.cct-page .about-closing p {
+  max-width: 700px;
+  font-size: 16px;
+}
+
+.cct-page .cct-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.cct-page .cct-actions .about-button {
+  min-width: 155px;
+  padding: 15px 26px;
+  border: 1px solid #c62828;
+  border-radius: 5px;
+  background: #c62828;
+  color: #ffffff;
+  text-align: center;
+}
+
+.cct-page .cct-actions .about-button:hover {
+  background: #a91f1f;
+  border-color: #a91f1f;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .cct-page .about-hero {
+    min-height: 470px;
+    padding: 110px 6%;
+  }
+
+  .cct-page .about-section {
+    padding: 75px 6%;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .cct-page .about-hero {
+    min-height: 430px;
+    padding: 105px 22px 70px;
+    background-position: center;
+  }
+
+  .cct-page .about-hero h1 {
+    font-size: clamp(36px, 10vw, 46px);
+    line-height: 1.15;
+  }
+
+  .cct-page .about-hero .about-label {
+    font-size: 10px;
+    letter-spacing: 1.7px;
+  }
+
+  .cct-page .about-hero .about-intro {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .cct-page .about-section {
+    padding: 60px 22px;
+  }
+
+  .cct-page .about-section h2 {
+    font-size: 31px;
+    line-height: 1.25;
+  }
+
+  .cct-page .about-section p:not(.section-label) {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .cct-page .cct-service-details {
+    padding: 20px 17px;
+  }
+
+  .cct-page .about-closing {
+    padding: 65px 22px;
+  }
+
+  .cct-page .cct-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cct-page .cct-actions .about-button {
+    width: 100%;
+  }
 }

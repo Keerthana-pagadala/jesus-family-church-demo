@@ -16,6 +16,7 @@ import Gallery from "./pages/Gallery";
 import Give from "./pages/Give";
 import PrayerRequest from "./pages/PrayerRequest";
 import GetInTouch from "./pages/GetInTouch.jsx";
+import ChristianChurchThomastown from "./pages/ChristianChurchThomastown.jsx";
 
 const seoData = {
   "/": {
@@ -63,10 +64,15 @@ const seoData = {
     description:
       "Share your prayer request with Jesus Family Church Australia. We would be glad to pray with you."
   },
-  "/get-in-touch": {
+    "/get-in-touch": {
     title: "Contact Us | Jesus Family Church Australia",
     description:
       "Contact Jesus Family Church Australia in Thomastown, Melbourne. Find our location, service information and contact details."
+  },
+  "/christian-church-thomastown": {
+    title: "Christian Church in Thomastown | Jesus Family Church",
+    description:
+      "Jesus Family Church Australia is a multicultural Christian church in Thomastown, Melbourne. Join us on Sundays, 2:30 PM to 4:30 PM, at Spring Street Hall."
   }
 };
 
@@ -165,6 +171,7 @@ function App() {
           <Route path="/give" element={<Give />} />
           <Route path="/prayer-request" element={<PrayerRequest />} />
           <Route path="/get-in-touch" element={<GetInTouch />} />
+          <Route path="/christian-church-thomastown" element={<ChristianChurchThomastown />} />
         </Routes>
       </main>
 

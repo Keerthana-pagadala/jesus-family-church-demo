@@ -1,17 +1,24 @@
-
 import churchLogo from "../assets/churchlogo.jpeg";
+import { Link } from "react-router-dom";
+
+import { MapPin, Phone, Mail } from "lucide-react";
+
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faFacebookF,
+  faInstagram,
+  faYoutube,
+} from "@fortawesome/free-brands-svg-icons";
 
 function Footer() {
+  const phoneNumbers = ["0481 010 181", "0430 027 451", "0432 248 276"];
+
   return (
     <footer className="footer">
-
       <div className="footer-content">
-
-        {/* Footer About */}
+        {/* About the Church */}
         <div className="footer-about">
-
           <div className="footer-logo">
-
             <img
               src={churchLogo}
               alt="Jesus Family Church Australia Logo"
@@ -19,17 +26,9 @@ function Footer() {
             />
 
             <div>
-
-              <strong>
-                JESUS FAMILY CHURCH
-              </strong>
-
-              <small>
-                AUSTRALIA
-              </small>
-
+              <strong>JESUS FAMILY CHURCH</strong>
+              <small>AUSTRALIA</small>
             </div>
-
           </div>
 
           <p>
@@ -37,114 +36,100 @@ function Footer() {
             welcoming people from different cultures, languages
             and backgrounds.
           </p>
-{/* Social Media */}
-<div className="footer-social">
-  <h3>Connect With Us</h3>
 
-  <div className="footer-social-icons">
-    <a
-      href="https://www.facebook.com/jesusfamilychurchaustralia"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Facebook"
-      title="Facebook"
-    >
-      f
-    </a>
+          {/* Social Media */}
+          <div className="footer-social">
+            <h3>Connect With Us</h3>
 
-    <a
-      href="https://www.instagram.com/jesusfamilychurchaustralia/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Instagram"
-      title="Instagram"
-    >
-      ◎
-    </a>
+            <div className="footer-social-icons">
+              <a
+  href="https://www.facebook.com/p/Jesus-Family-Church-Australia-100066350331399/"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Facebook"
+>
+  <FontAwesomeIcon icon={faFacebookF} />
+</a>
 
-    <a
-      href="https://www.youtube.com/@jesusfamilychurchaustralia9865"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="YouTube"
-      title="YouTube"
-    >
-      ▶
-    </a>
-  </div>
+<a
+  href="https://www.instagram.com/jesusfamilychurchaustralia/"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Instagram"
+>
+  <FontAwesomeIcon icon={faInstagram} />
+</a>
 
-  <p>Follow our church for worship, messages and updates.</p>
-</div>
+<a
+  href="https://www.youtube.com/@jesusfamilychurchaustralia9865"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="YouTube"
+>
+  <FontAwesomeIcon icon={faYoutube} />
+</a>
+            </div>
+
+            <p>Follow us for worship, messages and church updates.</p>
+          </div>
         </div>
 
         {/* Quick Links */}
         <div className="footer-column">
-
           <h3>Quick Links</h3>
 
-          <a href="/">Home</a>
-          <a href="/about">About Us</a>
-          <a href="/gallery">Gallery</a>
-          <a href="/ministries">Ministries</a>
-          <a href="/whats-happening">What's Happening</a>
-          <a href="/sermons">Sermons</a>
-          <a href="/give">Give</a>
-          <a href="/prayer-request">Prayer Request</a>
-          <a href="/get-in-touch">Get In Touch</a>
-
+          <Link to="/">Home</Link>
+          <Link to="/about">About Us</Link>
+          <Link to="/christian-beliefs">Our Beliefs</Link>
+          <Link to="/christian-church-thomastown">
+            Visit Our Thomastown Church
+          </Link>
+          <Link to="/ministries">Ministries</Link>
+          <Link to="/whats-happening">What's Happening</Link>
+          <Link to="/sermons">Sermons</Link>
+          <Link to="/gallery">Gallery</Link>
+          <Link to="/give">Give</Link>
+          <Link to="/prayer-request">Prayer Request</Link>
+          <Link to="/get-in-touch">Get In Touch</Link>
         </div>
 
-        {/* Contact */}
+        {/* Contact Details */}
         <div className="footer-column">
+          <h3>Contact Us</h3>
 
-          <h3>Contact</h3>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Spring+Street+Hall%2C+1+Spring+St%2C+Thomastown+VIC+3074+Australia"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MapPin size={15} /> Spring Street Hall,
+            <br />
+            1 Spring St, Thomastown,
+            <br />
+            VIC 3074, Australia
+          </a>
 
-          <p>📍 Spring Street Hall</p>
-          <p>1 Spring St, Thomastown</p>
-          <p>VIC 3074, Australia</p>
+          {phoneNumbers.map((number) => (
+            <a key={number} href={`tel:${number.replace(/\s/g, "")}`}>
+              <Phone size={15} /> {number}
+            </a>
+          ))}
 
-          <p className="footer-space">
-  📞 0481 010 181
-</p>
-
-<p className="footer-space">
-  📞 0430 027 451
-</p>
-
-<p className="footer-space">
-  📞 0432 248 276
-</p>
-
-          <p>
-            📧 jesusfamilychurchaustralia@gmail.com
-          </p>
-
+          <a href="mailto:jesusfamilychurchaustralia@gmail.com">
+            <Mail size={15} /> jesusfamilychurchaustralia@gmail.com
+          </a>
         </div>
-
       </div>
 
       <div className="footer-bottom">
-
         <p>
-          © 2026 Jesus Family Church Australia. All rights reserved.
+          © {new Date().getFullYear()} Jesus Family Church Australia.
+          All rights reserved.
         </p>
-
-        <div>
-
-          <a href="#home">
-            Privacy Policy
-          </a>
-
-          <a href="#home">
-            Terms
-          </a>
-
-        </div>
-
       </div>
-
     </footer>
   );
 }
 
 export default Footer;
+

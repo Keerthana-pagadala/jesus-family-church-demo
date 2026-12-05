@@ -230,16 +230,22 @@ function Home() {
           </div>
 
         </div>
+<div className="service-location">
 
-        <div className="service-location">
+  <strong>Our Location</strong>
 
-          <strong>Our Location</strong>
+  <p>
+    Spring Street Hall, 1 Spring St, Thomastown, VIC 3074
+  </p>
 
-          <p>
-            Spring Street Hall, 1 Spring St, Thomastown, VIC 3074
-          </p>
+  <a
+    href="/christian-church-thomastown"
+    className="learn-more-link"
+  >
+    Visit Our Christian Church in Thomastown →
+  </a>
 
-        </div>
+</div>
 
       </section>
 
