@@ -6,7 +6,7 @@ import { useState } from 'react'
 
 
 const batticoaloaPhotos = Object.values(
-  import.meta.glob('../assets/gallery/Batticoaloa/*', {
+  import.meta.glob('../assets/gallery-optimized/Batticoaloa/*', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -14,7 +14,7 @@ const batticoaloaPhotos = Object.values(
 ).filter((photo) => /\.(jpg|jpeg|png|webp)$/i.test(photo));
 
 const bennyPhotos = Object.values(
-  import.meta.glob('../assets/gallery/benny/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/benny/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -22,7 +22,7 @@ const bennyPhotos = Object.values(
 )
 
 const colomboPhotos = Object.values(
-  import.meta.glob('../assets/gallery/colombo/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/colombo/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -30,14 +30,14 @@ const colomboPhotos = Object.values(
 )
 
 const eastLankaPhotos = Object.values(
-  import.meta.glob('../assets/gallery/east-lanka/*', {
+  import.meta.glob('../assets/gallery-optimized/east-lanka/*', {
     eager: true,
     query: '?url',
     import: 'default',
   })
 )
 const gethsemanePhotos = Object.values(
-  import.meta.glob('../assets/gallery/getsemane/*', {
+  import.meta.glob('../assets/gallery-optimized/getsemane/*', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -45,7 +45,7 @@ const gethsemanePhotos = Object.values(
 ).filter((photo) => /\.(jpg|jpeg|png|webp)$/i.test(photo));
 
 const jesusLivesPhotos = Object.values(
-  import.meta.glob('../assets/gallery/jesus lives/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/jesus lives/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -53,7 +53,7 @@ const jesusLivesPhotos = Object.values(
 )
 
 const joelThomasrajPhotos = Object.values(
-  import.meta.glob('../assets/gallery/joel thomasraj/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/joel thomasraj/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -61,7 +61,7 @@ const joelThomasrajPhotos = Object.values(
 )
 
 const parisZionPhotos = Object.values(
-  import.meta.glob('../assets/gallery/paris-zion/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/paris-zion/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -69,7 +69,7 @@ const parisZionPhotos = Object.values(
 )
 
 const roshanPhotos = Object.values(
-  import.meta.glob('../assets/gallery/roshan/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/roshan/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -77,7 +77,7 @@ const roshanPhotos = Object.values(
 )
 
 const sarangapanyPhotos = Object.values(
-  import.meta.glob('../assets/gallery/sarangapany/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/sarangapany/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -85,7 +85,7 @@ const sarangapanyPhotos = Object.values(
 )
 
 const smyrnaPhotos = Object.values(
-  import.meta.glob('../assets/gallery/smyrna/*', {
+  import.meta.glob('../assets/gallery-optimized/smyrna/*', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -93,7 +93,7 @@ const smyrnaPhotos = Object.values(
 )
 
 const zionPhotos = Object.values(
-  import.meta.glob('../assets/gallery/zion/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/zion/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -101,7 +101,7 @@ const zionPhotos = Object.values(
 )
 const churchFellowshipPhotos = Object.values(
   import.meta.glob(
-    '../assets/gallery/church fellowship/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+    '../assets/gallery-optimized/church fellowship/*.webp',
     {
       eager: true,
       query: '?url',
@@ -112,7 +112,7 @@ const churchFellowshipPhotos = Object.values(
 
 
 const robertRoyPhotos = Object.values(
-  import.meta.glob('../assets/gallery/robert roy/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/robert roy/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -120,7 +120,7 @@ const robertRoyPhotos = Object.values(
 )
 
 const christmasCarolsPhotos = Object.values(
-  import.meta.glob('../assets/gallery/christmas carols/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/christmas carols/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -128,7 +128,7 @@ const christmasCarolsPhotos = Object.values(
 )
 
 const baptismCeremonyPhotos = Object.values(
-  import.meta.glob('../assets/gallery/baptism ceremony/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/baptism ceremony/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -136,7 +136,7 @@ const baptismCeremonyPhotos = Object.values(
 )
 
 const mizpahChurchPhotos = Object.values(
-  import.meta.glob('../assets/gallery/mizpah church/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/mizpah church/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -144,7 +144,7 @@ const mizpahChurchPhotos = Object.values(
 )
 
 const terrencePaulPhotos = Object.values(
-  import.meta.glob('../assets/gallery/terrence paul/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/terrence paul/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -152,7 +152,7 @@ const terrencePaulPhotos = Object.values(
 )
 
 const emmanuelGollarPhotos = Object.values(
-  import.meta.glob('../assets/gallery/emmanuel gollar/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/emmanuel gollar/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -160,7 +160,7 @@ const emmanuelGollarPhotos = Object.values(
 )
 
 const ranjithJebaPhotos = Object.values(
-  import.meta.glob('../assets/gallery/ranjith jeba/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/ranjith jeba/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -168,7 +168,7 @@ const ranjithJebaPhotos = Object.values(
 )
 
 const jublinJosephPhotos = Object.values(
-  import.meta.glob('../assets/gallery/jublin joseph/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/jublin joseph/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -176,7 +176,7 @@ const jublinJosephPhotos = Object.values(
 )
 
 const samRajasuriarPhotos = Object.values(
-  import.meta.glob('../assets/gallery/sam rajasuriar/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/sam rajasuriar/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -184,7 +184,7 @@ const samRajasuriarPhotos = Object.values(
 )
 
 const drPaulAngPhotos = Object.values(
-  import.meta.glob('../assets/gallery/dr paul ang/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/dr paul ang/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -192,7 +192,7 @@ const drPaulAngPhotos = Object.values(
 )
 
 const streetOutreachPhotos = Object.values(
-  import.meta.glob('../assets/gallery/street outreach/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
+  import.meta.glob('../assets/gallery-optimized/street outreach/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
@@ -236,7 +236,7 @@ function Gallery() {
       photoCount: gethsemanePhotos.length,
      
    cover: new URL(
-  '../assets/gallery/getsemane/gethsemane2.webp',
+  '../assets/gallery-optimized/getsemane/gethsemane2.webp',
   import.meta.url
 ).href,
 
@@ -260,7 +260,7 @@ function Gallery() {
       location: 'Colombo, Sri Lanka',
       photoCount: jesusLivesPhotos.length,
      cover: new URL(
-  '../assets/gallery/jesus lives/jesus lives7.jpg',
+  '../assets/gallery-optimized/jesus lives/jesus lives7.webp',
   import.meta.url
 ).href,
       photos: jesusLivesPhotos,
@@ -293,7 +293,7 @@ function Gallery() {
       location: 'Jaffna, Sri Lanka',
       photoCount: zionPhotos.length,
      cover: new URL(
-  '../assets/gallery/zion/zion7.webp',
+  '../assets/gallery-optimized/zion/zion7.webp',
   import.meta.url
 ).href,
 
@@ -307,7 +307,7 @@ function Gallery() {
       location: 'Jesus Family Church Australia',
       photoCount: joelThomasrajPhotos.length,
       cover: new URL(
-  '../assets/gallery/joel thomasraj/joel9.jpg',
+  '../assets/gallery-optimized/joel thomasraj/joel9.webp',
   import.meta.url
 ).href,
       photos: joelThomasrajPhotos,
@@ -320,7 +320,7 @@ function Gallery() {
       location: 'Jesus Family Church Australia',
       photoCount: roshanPhotos.length,
       cover: new URL(
-  '../assets/gallery/roshan/roshan8.jpg',
+  '../assets/gallery-optimized/roshan/roshan8.webp',
   import.meta.url
 ).href,
       photos: roshanPhotos,
@@ -350,7 +350,7 @@ function Gallery() {
       name: 'Church Fellowship Gathering',
       location: 'Jesus Family Church Australia',
       photoCount: churchFellowshipPhotos.length,
-     cover: new URL('../assets/gallery/church fellowship/XVNW8056.JPG', import.meta.url).href,
+     cover: new URL('../assets/gallery-optimized/church fellowship/XVNW8056.webp', import.meta.url).href,
       photos: churchFellowshipPhotos,
     },
      {
@@ -359,7 +359,7 @@ function Gallery() {
       location: 'Jesus Family Church Australia',
       photoCount: robertRoyPhotos.length,
     cover: new URL(
-  '../assets/gallery/robert roy/IMG_2262.JPG',
+  '../assets/gallery-optimized/robert roy/IMG_2262.webp',
   import.meta.url
 ).href,
       photos: robertRoyPhotos,
@@ -371,7 +371,7 @@ function Gallery() {
       location: 'Jesus Family Church Australia',
       photoCount: christmasCarolsPhotos.length,
       cover: new URL(
-  '../assets/gallery/christmas carols/IMG_E9401.JPG',
+  '../assets/gallery-optimized/christmas carols/IMG_E9401.webp',
   import.meta.url
 ).href,
       photos: christmasCarolsPhotos,
@@ -400,7 +400,7 @@ function Gallery() {
       name: 'Revival Meeting with Bro Terrence Paul',
       location: 'Jesus Family Church Australia',
       photoCount: terrencePaulPhotos.length,
-      cover: terrencePaulPhotos.find((photo) => photo.toLowerCase().includes('img_1277.jpg')) || terrencePaulPhotos[0],
+      cover: terrencePaulPhotos.find((photo) => photo.toLowerCase().includes('img_1277.webp')) || terrencePaulPhotos[0],
       photos: terrencePaulPhotos,
     },
 
@@ -409,7 +409,7 @@ function Gallery() {
       name: 'Revival Meeting with Pastor Emmanuel Gollar',
       location: 'Jesus Family Church Australia',
       photoCount: emmanuelGollarPhotos.length,
-     cover: emmanuelGollarPhotos.find((photo) => photo.toLowerCase().includes('img_2106.jpg')) || emmanuelGollarPhotos[0],
+     cover: emmanuelGollarPhotos.find((photo) => photo.toLowerCase().includes('img_2106.webp')) || emmanuelGollarPhotos[0],
 
       photos: emmanuelGollarPhotos,
     },
@@ -428,7 +428,7 @@ function Gallery() {
       name: 'Revival Meeting with Ps Jublin Joseph',
       location: 'Jesus Family Church Australia',
       photoCount: jublinJosephPhotos.length,
-      cover: jublinJosephPhotos.find((photo) => photo.toLowerCase().includes('front pic.jpg')) || jublinJosephPhotos[0],
+      cover: jublinJosephPhotos.find((photo) => photo.toLowerCase().includes('front pic.webp')) || jublinJosephPhotos[0],
       photos: jublinJosephPhotos,
     },
 
@@ -438,7 +438,7 @@ function Gallery() {
       location: 'Jesus Family Church Australia',
       photoCount: samRajasuriarPhotos.length,
       cover: new URL(
-  '../assets/gallery/sam rajasuriar/Front Pic.JPG',
+  '../assets/gallery-optimized/sam rajasuriar/Front Pic.webp',
   import.meta.url
 ).href,
       photos: samRajasuriarPhotos,
@@ -450,7 +450,7 @@ function Gallery() {
       location: 'Jesus Family Church Australia',
       photoCount: drPaulAngPhotos.length,
       cover: new URL(
-  '../assets/gallery/dr paul ang/Front Pic.JPG',
+  '../assets/gallery-optimized/dr paul ang/Front Pic.webp',
   import.meta.url
 ).href,
       photos: drPaulAngPhotos,
@@ -462,7 +462,7 @@ function Gallery() {
       location: 'Jesus Family Church Australia',
       photoCount: streetOutreachPhotos.length,
       cover: new URL(
-  '../assets/gallery/street outreach/IMG_6792.JPG',
+  '../assets/gallery-optimized/street outreach/IMG_6792.webp',
   import.meta.url
 ).href,
       photos: streetOutreachPhotos,
