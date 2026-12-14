@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import './novbannerpopup.css';
-import pastorBanner from '../assets/gallery/new banner.jpeg';
-
+import invitationBanner from '../assets/invitation25.webp';
 function NovBannerPopup() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -34,8 +33,8 @@ function NovBannerPopup() {
         </button>
 
         <img
-          src={pastorBanner}
-          alt="Jesus Family Church Australia banner"
+          src={invitationBanner}
+          alt="Christmas invitation - Jesus Family Church Australia"
           className="pastor-popup-image"
         />
       </div>

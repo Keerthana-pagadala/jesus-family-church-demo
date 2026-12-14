@@ -1,42 +1,30 @@
 
 function Sermons() {
   const latestSermon = {
-    title: 'Latest Sunday Sermon',
+    title: 'Action in Faith',
     speaker: 'Jesus Family Church Australia',
     date: '2026',
-    videoId: 'ijho-4xba-I',
+    videoId: 'f3qncF3J1Hk',
   }
 
   const previousSermons = [
     {
-      title: 'Church Sermon',
+      title: 'Stay Strong Inside',
       speaker: 'Jesus Family Church Australia',
       date: '2026',
-      videoId: 'knjwQ3aqL9I',
+      videoId: 'xCXp0ibl648',
     },
     {
-      title: 'Church Sermon',
+      title: 'Expect the Favor of God',
       speaker: 'Jesus Family Church Australia',
       date: '2026',
-      videoId: '9ww0A6BGsUU',
+      videoId: 'ioDPopccGsk',
     },
     {
-      title: 'Church Sermon',
+      title: 'Establish Your Throne',
       speaker: 'Jesus Family Church Australia',
       date: '2026',
-      videoId: 'LbXNQbOAKck',
-    },
-    {
-      title: 'Church Sermon',
-      speaker: 'Jesus Family Church Australia',
-      date: '2026',
-      videoId: 'Tn-oXvJ5oNk',
-    },
-    {
-      title: 'Church Sermon',
-      speaker: 'Jesus Family Church Australia',
-      date: '2026',
-      videoId: 'sNSw2GVse8Y',
+      videoId: 't_RhhM3Gk-E',
     },
   ]
 

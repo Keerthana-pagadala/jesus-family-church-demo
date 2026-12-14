@@ -451,11 +451,10 @@ function Home() {
 
     {/* Latest Sermon */}
     <div className="sermon-card">
-
       <div className="sermon-image">
         <iframe
-          src="https://www.youtube.com/embed/qQ9tX8mbLJo"
-          title="Latest Sunday Sermon"
+          src="https://www.youtube.com/embed/f3qncF3J1Hk"
+          title="Action in Faith - Latest Sunday Sermon"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
@@ -464,22 +463,21 @@ function Home() {
 
       <div className="sermon-content">
         <p className="sermon-category">LATEST SERMON</p>
-        <h3>Latest Sunday Sermon</h3>
+        <h3>Action in Faith</h3>
         <p className="sermon-speaker">
           Jesus Family Church Australia
         </p>
         <p className="sermon-date">2026</p>
       </div>
-
     </div>
 
     {/* Previous Sermon 1 */}
     <div className="sermon-card">
-
       <div className="sermon-image">
         <iframe
-          src="https://www.youtube.com/embed/knjwQ3aqL9I"
-          title="Church Sermon"
+          src="https://www.youtube.com/embed/xCXp0ibl648"
+          title="Previous Sunday Sermon"
+          loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
@@ -488,22 +486,21 @@ function Home() {
 
       <div className="sermon-content">
         <p className="sermon-category">SUNDAY MESSAGE</p>
-        <h3>Church Sermon</h3>
+        <h3>Stay Strong Inside</h3>
         <p className="sermon-speaker">
           Jesus Family Church Australia
         </p>
         <p className="sermon-date">2026</p>
       </div>
-
     </div>
 
     {/* Previous Sermon 2 */}
     <div className="sermon-card">
-
       <div className="sermon-image">
         <iframe
-          src="https://www.youtube.com/embed/9ww0A6BGsUU"
-          title="Church Sermon"
+          src="https://www.youtube.com/embed/ioDPopccGsk"
+          title="Previous Sunday Sermon"
+          loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
@@ -512,13 +509,12 @@ function Home() {
 
       <div className="sermon-content">
         <p className="sermon-category">SUNDAY MESSAGE</p>
-        <h3>Church Sermon</h3>
+        <h3>Expect the Favor of God</h3>
         <p className="sermon-speaker">
           Jesus Family Church Australia
         </p>
         <p className="sermon-date">2026</p>
       </div>
-
     </div>
 
   </div>
@@ -530,7 +526,6 @@ function Home() {
   </div>
 
 </section>
-
 
       {/* Gallery Section */}
       <section className="gallery-section" id="gallery">
