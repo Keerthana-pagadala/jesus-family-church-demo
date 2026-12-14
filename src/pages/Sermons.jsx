@@ -1,32 +1,45 @@
 
-function Sermons() {
-  const latestSermon = {
-    title: 'Action in Faith',
-    speaker: 'Jesus Family Church Australia',
-    date: '2026',
-    videoId: 'f3qncF3J1Hk',
+import { useState } from 'react'
+import sermons from '../data/sermons'
+
+function YouTubePreview({ videoId, title }) {
+  const [playing, setPlaying] = useState(false)
+
+  if (playing) {
+    return (
+      <iframe
+        src={`https://www.youtube.com/embed/${videoId}?autoplay=1`}
+        title={title}
+        frameBorder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+    )
   }
 
-  const previousSermons = [
-    {
-      title: 'Stay Strong Inside',
-      speaker: 'Jesus Family Church Australia',
-      date: '2026',
-      videoId: 'xCXp0ibl648',
-    },
-    {
-      title: 'Expect the Favor of God',
-      speaker: 'Jesus Family Church Australia',
-      date: '2026',
-      videoId: 'ioDPopccGsk',
-    },
-    {
-      title: 'Establish Your Throne',
-      speaker: 'Jesus Family Church Australia',
-      date: '2026',
-      videoId: 't_RhhM3Gk-E',
-    },
-  ]
+  return (
+    <button
+      type="button"
+      className="youtube-preview"
+      onClick={() => setPlaying(true)}
+      aria-label={`Play ${title}`}
+    >
+      <img
+        src={`https://img.youtube.com/vi/${videoId}/hqdefault.jpg`}
+        alt={`${title} sermon thumbnail`}
+        loading="lazy"
+      />
+      <span className="youtube-preview-play">▶</span>
+    </button>
+  )
+}
+
+function Sermons() {
+  const latestSermon = sermons[0]
+  const previousSermons = sermons.slice(1)
+
+  if (!latestSermon) return null
 
   return (
     <div className="sermons-page">
@@ -61,18 +74,11 @@ function Sermons() {
         </div>
 
         <div className="featured-sermon">
-
           <div className="sermon-video">
-            <iframe
-              width="560"
-              height="315"
-              src={`https://www.youtube.com/embed/${latestSermon.videoId}`}
-              title="Latest Sunday Sermon"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            ></iframe>
+            <YouTubePreview
+              videoId={latestSermon.videoId}
+              title={latestSermon.title}
+            />
           </div>
 
           <div className="featured-sermon-info">
@@ -99,76 +105,71 @@ function Sermons() {
               Watch on YouTube →
             </a>
           </div>
-
         </div>
       </section>
 
       {/* PREVIOUS SERMONS */}
-      <section className="previous-sermons-section">
-        <div className="section-heading">
-          <p className="section-label">
-            SERMON LIBRARY
-          </p>
-          <h2>
-            Previous <span>Sermons</span>
-          </h2>
-          <p>
-            Catch up on messages from previous weeks
-            and continue growing in faith.
-          </p>
-        </div>
+      {previousSermons.length > 0 && (
+        <section className="previous-sermons-section">
+          <div className="section-heading">
+            <p className="section-label">
+              SERMON LIBRARY
+            </p>
+            <h2>
+              Previous <span>Sermons</span>
+            </h2>
+            <p>
+              Catch up on messages from previous weeks
+              and continue growing in faith.
+            </p>
+          </div>
 
-        <div className="previous-sermons-grid">
-          {previousSermons.map((sermon, index) => (
-            <div
-              className="previous-sermon-card"
-              key={index}
+          <div className="previous-sermons-grid">
+            {previousSermons.map((sermon) => (
+              <div
+                className="previous-sermon-card"
+                key={sermon.videoId}
+              >
+                <div className="previous-sermon-video">
+                  <YouTubePreview
+                    videoId={sermon.videoId}
+                    title={sermon.title}
+                  />
+                </div>
+
+                <div className="previous-sermon-content">
+                  <p className="sermon-category">
+                    SERMON
+                  </p>
+                  <h3>{sermon.title}</h3>
+                  <p>{sermon.speaker}</p>
+                  <span>{sermon.date}</span>
+
+                  <a
+                    href={`https://www.youtube.com/watch?v=${sermon.videoId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sermon-watch-button"
+                  >
+                    Watch Sermon →
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="view-all-sermons">
+            <a
+              href="https://www.youtube.com/@jesusfamilychurchaustralia9865"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="primary-button"
             >
-
-              <div className="previous-sermon-video">
-                <iframe
-                  src={`https://www.youtube.com/embed/${sermon.videoId}`}
-                  title={sermon.title}
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                ></iframe>
-              </div>
-
-              <div className="previous-sermon-content">
-                <p className="sermon-category">
-                  SERMON
-                </p>
-                <h3>{sermon.title}</h3>
-                <p>{sermon.speaker}</p>
-                <span>{sermon.date}</span>
-
-                <a
-                  href={`https://www.youtube.com/watch?v=${sermon.videoId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sermon-watch-button"
-                >
-                  Watch Sermon →
-                </a>
-              </div>
-
-            </div>
-          ))}
-        </div>
-
-        <div className="view-all-sermons">
-          <a
-            href="https://www.youtube.com/@jesusfamilychurchaustralia9865"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="primary-button"
-          >
-            View All Sermons →
-          </a>
-        </div>
-
-      </section>
+              View All Sermons →
+            </a>
+          </div>
+        </section>
+      )}
 
       {/* BOTTOM SECTION */}
       <section className="sermons-bottom">

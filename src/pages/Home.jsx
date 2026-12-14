@@ -12,6 +12,7 @@ import kidsMinistryPhoto from "../assets/gallery/kids-new.JPG";
 
 import youthMinistryPhoto from "../assets/gallery/youthmin.jpg";
 import womenMinistryPhoto from "../assets/gallery/womenmin.webp";
+import sermons from '../data/sermons'
 import '../App.css'
 
 function Home() {
@@ -449,73 +450,34 @@ function Home() {
 
   <div className="sermon-cards">
 
-    {/* Latest Sermon */}
-    <div className="sermon-card">
-      <div className="sermon-image">
-        <iframe
-          src="https://www.youtube.com/embed/f3qncF3J1Hk"
-          title="Action in Faith - Latest Sunday Sermon"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-        ></iframe>
-      </div>
+    {sermons.slice(0, 3).map((sermon, index) => (
+      <div className="sermon-card" key={sermon.videoId}>
+        <div className="sermon-image">
+          <iframe
+            src={`https://www.youtube.com/embed/${sermon.videoId}`}
+            title={sermon.title}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          ></iframe>
+        </div>
 
-      <div className="sermon-content">
-        <p className="sermon-category">LATEST SERMON</p>
-        <h3>Action in Faith</h3>
-        <p className="sermon-speaker">
-          Jesus Family Church Australia
-        </p>
-        <p className="sermon-date">2026</p>
-      </div>
-    </div>
+        <div className="sermon-content">
+          <p className="sermon-category">
+            {index === 0 ? 'LATEST SERMON' : 'SUNDAY MESSAGE'}
+          </p>
 
-    {/* Previous Sermon 1 */}
-    <div className="sermon-card">
-      <div className="sermon-image">
-        <iframe
-          src="https://www.youtube.com/embed/xCXp0ibl648"
-          title="Previous Sunday Sermon"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-        ></iframe>
-      </div>
+          <h3>{sermon.title}</h3>
 
-      <div className="sermon-content">
-        <p className="sermon-category">SUNDAY MESSAGE</p>
-        <h3>Stay Strong Inside</h3>
-        <p className="sermon-speaker">
-          Jesus Family Church Australia
-        </p>
-        <p className="sermon-date">2026</p>
-      </div>
-    </div>
+          <p className="sermon-speaker">
+            {sermon.speaker}
+          </p>
 
-    {/* Previous Sermon 2 */}
-    <div className="sermon-card">
-      <div className="sermon-image">
-        <iframe
-          src="https://www.youtube.com/embed/ioDPopccGsk"
-          title="Previous Sunday Sermon"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-        ></iframe>
+          <p className="sermon-date">{sermon.date}</p>
+        </div>
       </div>
-
-      <div className="sermon-content">
-        <p className="sermon-category">SUNDAY MESSAGE</p>
-        <h3>Expect the Favor of God</h3>
-        <p className="sermon-speaker">
-          Jesus Family Church Australia
-        </p>
-        <p className="sermon-date">2026</p>
-      </div>
-    </div>
+    ))}
 
   </div>
 
@@ -526,6 +488,7 @@ function Home() {
   </div>
 
 </section>
+
 
       {/* Gallery Section */}
       <section className="gallery-section" id="gallery">
