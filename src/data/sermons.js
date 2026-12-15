@@ -1,5 +1,12 @@
 
+
 const sermons = [
+  {
+    title: 'The Heart of a Servant',
+    speaker: 'Jesus Family Church Australia',
+    date: '2026',
+    videoId: 'D3nHoIVWL98',
+  },
   {
     title: 'Action in Faith',
     speaker: 'Jesus Family Church Australia',
@@ -27,3 +34,4 @@ const sermons = [
 ]
 
 export default sermons
+
