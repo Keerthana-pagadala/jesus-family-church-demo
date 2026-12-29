@@ -1,6 +1,19 @@
 
 
+
 const sermons = [
+  {
+    title: 'Sunday Sermon',
+    speaker: 'Jesus Family Church Australia',
+    date: '2026',
+    videoId: '0h1qeG-WrY8',
+  },
+  {
+    title: 'Christmas Service',
+    speaker: 'Jesus Family Church Australia',
+    date: '2026',
+    videoId: '1twnY03LYAs',
+  },
   {
     title: 'The Heart of a Servant',
     speaker: 'Jesus Family Church Australia',
@@ -31,7 +44,6 @@ const sermons = [
     date: '2026',
     videoId: 't_RhhM3Gk-E',
   },
-]
+];
 
-export default sermons
-
+export default sermons;
