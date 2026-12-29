@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import './novbannerpopup.css';
-import invitationBanner from '../assets/invitation25.webp';
+import invitationBanner from '../assets/invitation31.png';
 function NovBannerPopup() {
   const [isOpen, setIsOpen] = useState(false);
 
